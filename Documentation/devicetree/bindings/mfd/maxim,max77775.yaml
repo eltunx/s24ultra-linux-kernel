@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/mfd/maxim,max77775.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Maxim Integrated MAX77775 companion PMIC
+
+maintainers:
+  - Eltun Mamedov <87498395+eltunx@users.noreply.github.com>
+
+description: |
+  The MAX77775 is a companion PMIC for USB Type-C applications. It contains
+  a firmware-managed USB Type-C and Power Delivery controller, a charger and
+  a fuel gauge exposed through multiple I2C addresses. The top-level device
+  owns the secondary addresses.
+
+  The initial driver supports the pass2, firmware-product-2 variant and does
+  not update controller firmware.
+
+properties:
+  compatible:
+    const: maxim,max77775
+
+  reg:
+    const: 0x66
+
+required:
+  - compatible
+  - reg
+
+additionalProperties: false
+
+examples:
+  - |
+    i2c {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        pmic@66 {
+            compatible = "maxim,max77775";
+            reg = <0x66>;
+        };
+    };

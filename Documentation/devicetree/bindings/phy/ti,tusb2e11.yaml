@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/phy/ti,tusb2e11.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Texas Instruments TUSB2E11 eUSB2 to USB 2.0 repeater
+
+maintainers:
+  - Eltun Mamedov <87498395+eltunx@users.noreply.github.com>
+
+description:
+  The TUSB2E11 converts between eUSB2 and USB 2.0 signalling and supports
+  both host and peripheral operation. Its operating mode is selected by the
+  eUSB2 protocol. I2C is used for identification and optional signal tuning.
+
+properties:
+  compatible:
+    const: ti,tusb2e11
+
+  reg:
+    const: 0x3e
+
+  "#phy-cells":
+    const: 0
+
+  vdd18-supply:
+    description: 1.8 V supply
+
+  vdd33-supply:
+    description: 3.3 V supply
+
+  reset-gpios:
+    maxItems: 1
+    description:
+      Active-low RESETB input. If omitted, RESETB must be pulled up to the
+      vdd18 supply as described by the datasheet.
+
+  ti,usb2-tx-adjust:
+    $ref: /schemas/types.yaml#/definitions/uint8
+    description:
+      Optional complete value for the U_TX_ADJUST_PORT1 register, containing
+      USB 2.0 termination, slew-rate and transmit-amplitude tuning.
+
+  ti,usb2-tx-pre-emphasis:
+    $ref: /schemas/types.yaml#/definitions/uint8
+    description:
+      Optional complete value for the U_HS_TX_PRE_EMPHASIS_P1 register.
+
+  ti,usb2-disconnect-squelch:
+    $ref: /schemas/types.yaml#/definitions/uint8
+    description:
+      Optional complete value for the U_DISCONNECT_SQUELCH_PORT1 register.
+
+  ti,eusb2-rx-adjust:
+    $ref: /schemas/types.yaml#/definitions/uint8
+    description:
+      Optional complete value for the E_RX_ADJUST_PORT1 register, containing
+      eUSB2 squelch-threshold and receive-equalization tuning.
+
+required:
+  - compatible
+  - reg
+  - "#phy-cells"
+  - vdd18-supply
+  - vdd33-supply
+
+additionalProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+
+    i2c {
+      #address-cells = <1>;
+      #size-cells = <0>;
+
+      usb_repeater: phy@3e {
+        compatible = "ti,tusb2e11";
+        reg = <0x3e>;
+        #phy-cells = <0>;
+
+        vdd18-supply = <&vreg_1p8>;
+        vdd33-supply = <&vreg_3p3>;
+        reset-gpios = <&gpio 4 GPIO_ACTIVE_LOW>;
+
+        ti,usb2-tx-adjust = /bits/ 8 <0x7d>;
+        ti,usb2-tx-pre-emphasis = /bits/ 8 <0x3e>;
+        ti,usb2-disconnect-squelch = /bits/ 8 <0x76>;
+        ti,eusb2-rx-adjust = /bits/ 8 <0x70>;
+      };
+    };

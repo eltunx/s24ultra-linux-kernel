@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+#include "../boot/dts/qcom/sm8650-samsung-e3q.dts"
